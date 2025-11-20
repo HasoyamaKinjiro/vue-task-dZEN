@@ -18,5 +18,19 @@ export default defineI18nConfig(() => ({
         minimumFractionDigits: 2,
       },
     },
+    uk: {
+      currency: {
+        style: "currency",
+        currency: "UAH",
+        currencyDisplay: "symbol",
+        minimumFractionDigits: 0,
+      },
+      currencyCents: {
+        style: "currency",
+        currency: "UAH",
+        currencyDisplay: "symbol",
+        minimumFractionDigits: 2,
+      },
+    },
   },
 }));

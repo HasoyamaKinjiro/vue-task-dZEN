@@ -1,0 +1,26 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+
+$grid-breakpoints: map-merge($grid-breakpoints, (xxxl: 1640px));
+$container-max-widths: map-merge($container-max-widths, (xxxl: 1520px));
+
+@import "bootstrap/scss/bootstrap";
+
+:root {
+  --main-green: #7bb142;
+  --main-green-dark: #6b9d36;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+#__nuxt {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  flex: 1 1 auto;
+  max-width: 100%;
+  position: relative;
+}
