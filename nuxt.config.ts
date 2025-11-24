@@ -2,8 +2,14 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
-  modules: ["@nuxt/eslint", "@nuxt/image", "@nuxt/test-utils", "@nuxtjs/i18n"],
-  css: ["~/assets/scss/main.scss"],
+  modules: [
+    "@pinia/nuxt",
+    "@nuxt/eslint",
+    "@nuxt/image",
+    "@nuxt/test-utils",
+    "@nuxtjs/i18n",
+  ],
+  css: ["@/assets/scss/main.scss"],
   i18n: {
     compilation: {
       strictMessage: false,
@@ -22,7 +28,11 @@ export default defineNuxtConfig({
     ],
     langDir: "lang",
     defaultLocale: "en",
+    types: "composition",
     vueI18n: "./i18n.config.ts",
+  },
+  app: {
+    pageTransition: { name: "fade", mode: "out-in" },
   },
   vite: {
     css: {

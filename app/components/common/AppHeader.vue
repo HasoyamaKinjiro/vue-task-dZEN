@@ -20,42 +20,41 @@ onUnmounted(() => {
   clearInterval(timer);
 });
 
-function changeLang(e: Event) {
+const changeLang = (e: Event) => {
   const value = (e.target as HTMLSelectElement).value as "en" | "uk";
   setLocale(value);
-}
+};
 </script>
 
 <template>
-  <header class="w-100 shadow-lg header">
+  <header class="w-100 shadow-lg header bg-white">
     <div
       class="h-100 container d-flex align-items-center justify-content-between"
     >
       <div class="d-flex align-items-center">
-        <img src="/logo.png" alt="Logo" class="company-logo" />
-        <div class="text-uppercase company-name">
+        <NuxtImg src="/logo.png" alt="Logo" width="40" height="40" />
+        <h1 class="text-uppercase company-name">
           {{ $t("inventory") }}
-        </div>
+        </h1>
       </div>
       <div
         class="d-flex align-items-center justify-content-between"
         style="min-width: 280px"
       >
-        <div>
-          <select
-            class="form-select text-uppercase"
-            v-model="currentLocale"
-            @change="changeLang"
+        <select
+          class="form-select text-uppercase w-fit"
+          v-model="currentLocale"
+          @change="changeLang"
+        >
+          <option
+            v-for="locale in locales"
+            :key="locale.code"
+            :value="locale.code"
           >
-            <option
-              v-for="locale in locales"
-              :key="locale.code"
-              :value="locale.code"
-            >
-              {{ locale.code }}
-            </option>
-          </select>
-        </div>
+            {{ locale.code }}
+          </option>
+        </select>
+
         <div class="text-capitalize">
           <div>{{ day }}</div>
           <div class="d-flex align-items-center gap-2">
@@ -75,11 +74,8 @@ function changeLang(e: Event) {
 
 .company-name {
   color: var(--main-green);
-}
-
-.company-logo {
-  height: 40px;
-  width: auto;
+  font-size: 16px;
+  margin: 0;
 }
 
 .time-icon {

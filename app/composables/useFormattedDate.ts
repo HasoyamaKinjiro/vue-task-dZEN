@@ -1,5 +1,5 @@
 import { format } from "date-fns";
-import { dateFnsLocales } from "~/utils/dateLocales";
+import { dateFnsLocales } from "~/configs/dateLocales";
 
 export const useFormattedDate = () => {
   const { locale } = useI18n();

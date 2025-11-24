@@ -1,3 +1,14 @@
 {
-  "inventory": "Inventory"
+  "inventory": "Inventory",
+  "orders": "Замовлення",
+  "products": "Продукти",
+  "amountProducts": "Продукт | Продукта | Продуктів",
+  "emptyOrder": "Схоже, замовлення порожнє…",
+  "cancel": "Скасувати",
+  "areYouSureWantToDeleteOrder": "Ви впевнені, що хочете видалити це замовлення?",
+  "delete": "Видалити",
+  "type": "Тип",
+  "all": "Всі",
+  "from": "Від",
+  "to": "До"
 }
