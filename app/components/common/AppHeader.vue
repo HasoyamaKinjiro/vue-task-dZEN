@@ -1,16 +1,26 @@
 <script setup lang="ts">
 const { locale, locales, setLocale } = useI18n();
 const { formattedDate } = useFormattedDate();
+const { $socket } = useNuxtApp();
 
 let timer: number;
 const currentDate = ref(new Date());
 const currentLocale = ref(locale.value);
+const activeCount = ref(0);
 
 const day = computed(() => formattedDate(currentDate.value, "EEEE"));
 const date = computed(() => formattedDate(currentDate.value, "dd MMM, yyyy"));
 const time = computed(() => formattedDate(currentDate.value, "HH:mm"));
 
 onMounted(() => {
+  if (!$socket.connected) {
+    $socket.connect();
+  }
+
+  $socket.on("sessions-count", (count: number) => {
+    activeCount.value = count;
+  });
+
   timer = window.setInterval(() => {
     currentDate.value = new Date();
   }, 1000);
@@ -38,8 +48,8 @@ const changeLang = (e: Event) => {
         </h1>
       </div>
       <div
-        class="d-flex align-items-center justify-content-between"
-        style="min-width: 280px"
+        class="d-flex align-items-center justify-content-between gap-4"
+        style="min-width: 480px"
       >
         <select
           class="form-select text-uppercase w-fit"
@@ -62,6 +72,11 @@ const changeLang = (e: Event) => {
             {{ time }}
           </div>
         </div>
+
+        <div>
+          {{ $t("activeSessions") }}:
+          <span class="active-count">{{ activeCount }}</span>
+        </div>
       </div>
     </div>
   </header>
@@ -79,6 +94,10 @@ const changeLang = (e: Event) => {
 }
 
 .time-icon {
+  color: var(--main-green);
+}
+
+.active-count {
   color: var(--main-green);
 }
 </style>

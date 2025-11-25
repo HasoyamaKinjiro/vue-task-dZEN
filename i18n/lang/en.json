@@ -10,5 +10,6 @@
   "type": "Type",
   "all": "All",
   "from": "From",
-  "to": "To"
+  "to": "To",
+  "activeSessions": "Active sessions"
 }
