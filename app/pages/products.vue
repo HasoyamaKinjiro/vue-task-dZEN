@@ -1,20 +1,24 @@
 <script lang="ts" setup>
-import { productsData } from "~/data/mockData";
 import { productsTypes } from "~/configs/constants";
+import type { Product } from "#shared/types";
 
-const products = ref(productsData);
+const { load } = useToken();
+
+const token = await load();
+const { data: products } = useApi<Product[]>("/api/products", token);
+
 const productType = ref("all");
 
 const filteredProducts = computed(() => {
   return productType.value === "all"
     ? products.value
-    : products.value.filter((product) => product.type === productType.value);
+    : products.value?.filter((product) => product.type === productType.value);
 });
 </script>
 
 <template>
   <div>
-    <div class="page-title">{{ $t("products") }} / {{ products.length }}</div>
+    <div class="page-title">{{ $t("products") }} / {{ products?.length }}</div>
     <div class="d-flex align-items-center gap-2 mb-4">
       <div>{{ $t("type") }}:</div>
       <select

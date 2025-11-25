@@ -1,36 +1,6 @@
 import type { Order } from "#shared/types/order";
 import type { Product } from "#shared/types/product";
 
-export const ordersData: Order[] = [
-  {
-    id: 1,
-    title: "Order 1",
-    date: "2017-06-29 12:09:33",
-    description: "desc",
-    get products() {
-      return productsData.filter((el) => el.order === this.id);
-    },
-  },
-  {
-    id: 2,
-    title: "Order 2",
-    date: "2017-06-29 12:09:33",
-    description: "desc",
-    get products() {
-      return productsData.filter((el) => el.order === this.id);
-    },
-  },
-  {
-    id: 3,
-    title: "Order 3",
-    date: "2017-06-29 12:09:33",
-    description: "desc",
-    get products() {
-      return productsData.filter((el) => el.order === this.id);
-    },
-  },
-];
-
 export const productsData: Product[] = [
   {
     id: 1,
@@ -91,5 +61,29 @@ export const productsData: Product[] = [
     order: 2,
     orderName: "Order 2",
     date: "2017-06-29 12:09:33",
+  },
+];
+
+export const ordersData: Order[] = [
+  {
+    id: 1,
+    title: "Order 1",
+    date: "2017-06-29 12:09:33",
+    description: "desc",
+    products: productsData.filter((p) => p.order === 1),
+  },
+  {
+    id: 2,
+    title: "Order 2",
+    date: "2017-06-29 12:09:33",
+    description: "desc",
+    products: productsData.filter((p) => p.order === 2),
+  },
+  {
+    id: 3,
+    title: "Order 3",
+    date: "2017-06-29 12:09:33",
+    description: "desc",
+    products: productsData.filter((p) => p.order === 3),
   },
 ];

@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { ordersData } from "~/data/mockData";
 import { useOrdersStore } from "~/stores/orders";
 
 interface ChosenOrderDialog {
@@ -13,13 +12,16 @@ const clearChosenOrderDialog = {
 };
 
 const ordersStore = useOrdersStore();
+const { load } = useToken();
 
-const orders = ref(ordersData);
+const token = await load();
+const { data: orders } = useApi<Order[]>("/api/orders", token);
+
 const isDialogVisible = ref<boolean>(false);
 const chosenOrderDialog = ref<ChosenOrderDialog>(clearChosenOrderDialog);
 
 const chosenOrderDetails = computed(() => {
-  const chosenOrder = orders.value.find(
+  const chosenOrder = orders.value?.find(
     (element) => element.id === ordersStore.chosenOrderId,
   );
   return {
@@ -44,7 +46,7 @@ const closeDialog = () => {
 };
 
 const deleteOrder = () => {
-  orders.value = orders.value.filter(
+  orders.value = orders.value?.filter(
     (order) => order.id !== chosenOrderDialog.value.id,
   );
   isDialogVisible.value = false;
@@ -53,7 +55,7 @@ const deleteOrder = () => {
 
 <template>
   <div>
-    <div class="page-title">{{ $t("orders") }} / {{ orders.length }}</div>
+    <div class="page-title">{{ $t("orders") }} / {{ orders?.length }}</div>
     <div class="d-flex gap-3">
       <ul
         class="d-flex flex-column gap-2 overflow-auto"

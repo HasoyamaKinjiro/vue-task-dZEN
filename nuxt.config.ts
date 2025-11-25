@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     "@nuxt/image",
     "@nuxt/test-utils",
     "@nuxtjs/i18n",
+    "@nuxt/test-utils/module",
   ],
   css: ["@/assets/scss/main.scss"],
   i18n: {
@@ -43,5 +44,9 @@ export default defineNuxtConfig({
       },
     },
     plugins: [require("vite-svg-loader")()],
+  },
+  runtimeConfig: {
+    jwtSecret: "SECRET_KEY_123",
+    public: {},
   },
 });
