@@ -75,14 +75,14 @@ export const ordersData: Order[] = [
   {
     id: 2,
     title: "Order 2",
-    date: "2017-06-29 12:09:33",
+    date: "2017-06-30 12:09:33",
     description: "desc",
     products: productsData.filter((p) => p.order === 2),
   },
   {
     id: 3,
     title: "Order 3",
-    date: "2017-06-29 12:09:33",
+    date: "2017-06-30 12:09:33",
     description: "desc",
     products: productsData.filter((p) => p.order === 3),
   },

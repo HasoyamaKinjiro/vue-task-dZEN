@@ -48,12 +48,6 @@ const filteredProducts = computed(() => {
 </template>
 
 <style scoped lang="scss">
-.page-title {
-  margin: 60px 0;
-  font-size: 28px;
-  word-spacing: 6px;
-}
-
 .product-types-select {
   min-width: 200px;
 }
