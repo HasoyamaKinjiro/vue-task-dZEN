@@ -126,12 +126,6 @@ const deleteOrder = () => {
 </template>
 
 <style scoped lang="scss">
-.page-title {
-  margin: 60px 0;
-  font-size: 28px;
-  word-spacing: 6px;
-}
-
 .order-details-container {
   height: 100%;
   padding-top: 32px;

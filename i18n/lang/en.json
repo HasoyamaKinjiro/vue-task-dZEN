@@ -11,5 +11,14 @@
   "all": "All",
   "from": "From",
   "to": "To",
-  "activeSessions": "Active sessions"
+  "activeSessions": "Active sessions",
+  "chart&map": "Chart & Map",
+  "cardTitleChart": "Orders Dynamics by Date",
+  "chartLabelOrders": "New Orders Count",
+  "cardTitleMap": "Office Location",
+  "popupText": "Our main office",
+  "popupSubtitle": "Open 24/7",
+  "loadingOrderData": "Loading order data...",
+  "loadingGraphics": "Loading graphics...",
+  "loadingMap": "Loading map..."
 }

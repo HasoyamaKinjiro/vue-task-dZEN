@@ -12,4 +12,8 @@ export const routes: RouteI[] = [
     path: "/products",
     name: "products",
   },
+  {
+    path: "/dashboard",
+    name: "chart&map",
+  },
 ];

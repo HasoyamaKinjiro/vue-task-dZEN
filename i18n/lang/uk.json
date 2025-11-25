@@ -11,5 +11,14 @@
   "all": "Всі",
   "from": "Від",
   "to": "До",
-  "activeSessions": "Активних сеансів"
+  "activeSessions": "Активних сеансів",
+  "chart&map": "Діаграма та Карта",
+  "cardTitleChart": "Динаміка замовлень по датах",
+  "chartLabelOrders": "Кількість нових замовлень",
+  "cardTitleMap": "Розташування офісів",
+  "popupText": "Наш головний офіс",
+  "popupSubtitle": "Працюємо 24/7",
+  "loadingOrderData": "Завантаження даних замовлень...",
+  "loadingGraphics": "Завантаження графіка...",
+  "loadingMap": "Завантаження карти..."
 }
